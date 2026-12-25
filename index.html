@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red-Headed League Hebrew Reader: Audio</title>
+<meta name="description" content="Audio recordings of the seven chapters of Red-Headed League Hebrew Reader, by John Launchbury.">
+<style>
+  :root {
+    --bg: #fbf7ef;
+    --card: #ffffff;
+    --text: #2b2a28;
+    --muted: #6b665d;
+    --accent: #c4562b;
+    --line: #e6dfd1;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1d1c1a;
+      --card: #272522;
+      --text: #f0ebe1;
+      --muted: #a8a193;
+      --accent: #e8825a;
+      --line: #3a3732;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.55 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 32px 16px 48px; }
+  header { text-align: center; margin-bottom: 28px; }
+  header img {
+    width: 180px; height: 180px; object-fit: cover;
+    border-radius: 14px; border: 1px solid var(--line);
+  }
+  h1 { font-size: 1.7rem; line-height: 1.2; margin: 18px 0 4px; }
+  .by { color: var(--muted); margin: 0; }
+  .intro { margin: 20px 0 28px; color: var(--text); }
+  .story {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 16px 16px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .story h2 { font-size: 1.1rem; margin: 0; }
+  .he { color: var(--text); font-size: 1.5rem; font-weight: 700; line-height: 1.3; margin: 4px 0 10px; }
+  .intro a { color: var(--accent); }
+  .nw { white-space: nowrap; }
+  audio { display: block; width: 100%; min-width: 0; max-width: 300px; margin: 0 auto; }
+  /* Our own player (built by the script below; without scripts the native player shows). */
+  .player { display: flex; align-items: center; gap: 12px; max-width: 340px; margin: 0 auto; }
+  .player .play {
+    flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%;
+    background: var(--accent); color: #fff; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .player .play:focus-visible, .player .seek:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .player .play svg { width: 18px; height: 18px; fill: currentColor; }
+  .player .play .i-pause { display: none; }
+  .player .play[data-playing="true"] .i-play { display: none; }
+  .player .play[data-playing="true"] .i-pause { display: block; }
+  .player .seek { flex: 1; min-width: 0; height: 32px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+  .player .time { flex: none; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .meta { color: var(--muted); font-size: 0.85rem; margin-top: 6px; }
+  .meta a { color: var(--accent); }
+  footer { margin-top: 32px; color: var(--muted); font-size: 0.85rem; text-align: center; }
+  .speed {
+    position: sticky; top: 0; z-index: 1;
+    display: flex; align-items: center; justify-content: center; gap: 12px;
+    margin: 0 -16px 18px; padding: 10px 16px;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .speed button {
+    font: inherit; font-size: 0.95rem; color: var(--text);
+    background: var(--card); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 16px; min-height: 40px; cursor: pointer;
+  }
+  .speed button:disabled { color: var(--muted); opacity: 0.5; cursor: default; }
+  .speed button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .speed output { min-width: 5.5em; text-align: center; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="cover.jpg" alt="Red-Headed League Hebrew Reader">
+    <h1><span class="nw">Red-Headed League</span> <span class="nw">Hebrew Reader</span></h1>
+    <p class="by">Audio recordings &middot; John Launchbury</p>
+  </header>
+
+  <p class="intro">These are the seven chapters of the Hebrew reader. Follow along in the book, or listen first and then read. The book is one of four <a href="https://launchbury.blog/books/hebrew-readers/" rel="noopener">Classic Hebrew Readers</a>.</p>
+
+  <div class="speed" role="group" aria-label="Playback speed" hidden>
+    <button type="button" id="slower">Slower</button>
+    <output id="rate" aria-live="polite">Speed 1&times;</output>
+    <button type="button" id="faster">Faster</button>
+  </div>
+
+  <section class="story">
+    <h2>Chapter 1: The Quiet Shop</h2>
+    <p class="he" lang="he" dir="rtl">פרק 1: החנות השקטה</p>
+    <audio controls preload="metadata" src="audio/01-the-quiet-shop.mp3"></audio>
+    <p class="meta">2 min 43 s &middot; <a href="audio/01-the-quiet-shop.mp3" download>Download MP3</a></p>
+  </section>
+
+  <section class="story">
+    <h2>Chapter 2: The Redheads</h2>
+    <p class="he" lang="he" dir="rtl">פרק 2: הג'ינג'ים</p>
+    <audio controls preload="metadata" src="audio/02-the-redheads.mp3"></audio>
+    <p class="meta">3 min 48 s &middot; <a href="audio/02-the-redheads.mp3" download>Download MP3</a></p>
+  </section>
+
+  <section class="story">
+    <h2>Chapter 3: The Letter Alef</h2>
+    <p class="he" lang="he" dir="rtl">פרק 3: האות א'</p>
+    <audio controls preload="metadata" src="audio/03-the-letter-alef.mp3"></audio>
+    <p class="meta">3 min 31 s &middot; <a href="audio/03-the-letter-alef.mp3" download>Download MP3</a></p>
+  </section>
+
+  <section class="story">
+    <h2>Chapter 4: The Locked Door</h2>
+    <p class="he" lang="he" dir="rtl">פרק 4: הדלת הנעולה</p>
+    <audio controls preload="metadata" src="audio/04-the-locked-door.mp3"></audio>
+    <p class="meta">2 min 32 s &middot; <a href="audio/04-the-locked-door.mp3" download>Download MP3</a></p>
+  </section>
+
+  <section class="story">
+    <h2>Chapter 5: Dalia’s Questions</h2>
+    <p class="he" lang="he" dir="rtl">פרק 5: השאלות של דליה</p>
+    <audio controls preload="metadata" src="audio/05-dalias-questions.mp3"></audio>
+    <p class="meta">3 min 6 s &middot; <a href="audio/05-dalias-questions.mp3" download>Download MP3</a></p>
+  </section>
+
+  <section class="story">
+    <h2>Chapter 6: The Basement</h2>
+    <p class="he" lang="he" dir="rtl">פרק 6: המרתף</p>
+    <audio controls preload="metadata" src="audio/06-the-basement.mp3"></audio>
+    <p class="meta">4 min 42 s &middot; <a href="audio/06-the-basement.mp3" download>Download MP3</a></p>
+  </section>
+
+  <section class="story">
+    <h2>Chapter 7: The Letter Bet</h2>
+    <p class="he" lang="he" dir="rtl">פרק 7: האות ב'</p>
+    <audio controls preload="metadata" src="audio/07-the-letter-bet.mp3"></audio>
+    <p class="meta">3 min 31 s &middot; <a href="audio/07-the-letter-bet.mp3" download>Download MP3</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 John Launchbury. All rights reserved.</p>
+  </footer>
+</main>
+<script>
+  // Our own players: play/pause button, scrubber and time, replacing the browser's built-in controls.
+  (function () {
+    function fmt(s) {
+      if (!isFinite(s) || s < 0) s = 0;
+      var m = Math.floor(s / 60), r = Math.floor(s % 60);
+      return m + ':' + (r < 10 ? '0' : '') + r;
+    }
+    document.querySelectorAll('.story').forEach(function (card) {
+      var audio = card.querySelector('audio');
+      if (!audio) return;
+      var title = card.querySelector('h2').textContent;
+      audio.removeAttribute('controls');
+
+      var box = document.createElement('div');
+      box.className = 'player';
+      box.innerHTML =
+        '<button type="button" class="play" data-playing="false" aria-label="Play ' + title + '">' +
+          '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' +
+          '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>' +
+        '</button>' +
+        '<input type="range" class="seek" min="0" max="1000" step="1" value="0" aria-label="Position in ' + title + '">' +
+        '<span class="time">0:00 / 0:00</span>';
+      audio.parentNode.insertBefore(box, audio);
+
+      var btn = box.querySelector('.play');
+      var seek = box.querySelector('.seek');
+      var time = box.querySelector('.time');
+      var dragging = false;
+
+      function show() {
+        var d = audio.duration, t = audio.currentTime;
+        var ok = isFinite(d) && d > 0;
+        var total = ok ? Math.round(d) : 0;           // rounded, to match the "3 min 31 s" text below
+        var now = (ok && audio.ended) ? total : t;     // show the full length when finished
+        time.textContent = fmt(now) + ' / ' + fmt(total);
+        if (!dragging) seek.value = ok ? Math.round(t / d * 1000) : 0;
+        seek.setAttribute('aria-valuetext', fmt(now) + ' of ' + fmt(total));
+      }
+      function state() {
+        var playing = !audio.paused;
+        btn.dataset.playing = playing;
+        btn.setAttribute('aria-label', (playing ? 'Pause ' : 'Play ') + title);
+      }
+
+      btn.addEventListener('click', function () {
+        if (audio.paused) { audio.play().catch(function () {}); } else { audio.pause(); }
+      });
+      seek.addEventListener('pointerdown', function () { dragging = true; });
+      ['pointerup', 'pointercancel', 'change', 'blur'].forEach(function (ev) {
+        seek.addEventListener(ev, function () { dragging = false; show(); });
+      });
+      seek.addEventListener('input', function () {
+        var d = audio.duration;
+        if (isFinite(d) && d > 0) audio.currentTime = seek.value / 1000 * d;
+        show();
+      });
+      ['timeupdate', 'loadedmetadata', 'durationchange', 'seeked', 'ended'].forEach(function (ev) {
+        audio.addEventListener(ev, show);
+      });
+      ['play', 'pause', 'ended'].forEach(function (ev) { audio.addEventListener(ev, state); });
+      show();
+    });
+  })();
+
+  // One speed control for every player on the page. The choice is not stored between visits.
+  (function () {
+    var bar = document.querySelector('.speed');
+    var slower = document.getElementById('slower');
+    var faster = document.getElementById('faster');
+    var label = document.getElementById('rate');
+    var players = document.querySelectorAll('audio');
+    if (!bar || !players.length || !('playbackRate' in players[0])) return;
+    var steps = [0.8, 0.9, 1, 1.1, 1.2];
+    var i = steps.indexOf(1);
+
+    function apply(player) {
+      player.defaultPlaybackRate = steps[i];
+      player.playbackRate = steps[i];
+    }
+    function update() {
+      players.forEach(apply);
+      label.textContent = 'Speed ' + steps[i] + '×';
+      slower.disabled = i === 0;
+      faster.disabled = i === steps.length - 1;
+    }
+    slower.addEventListener('click', function () { if (i > 0) { i--; update(); } });
+    faster.addEventListener('click', function () { if (i < steps.length - 1) { i++; update(); } });
+    // A player may reset its speed when it loads its file, so set it again on play.
+    // Only one chapter plays at a time: starting one pauses any other.
+    players.forEach(function (p) {
+      p.addEventListener('play', function () {
+        apply(p);
+        players.forEach(function (other) { if (other !== p && !other.paused) other.pause(); });
+      });
+    });
+    update();
+    bar.hidden = false;
+  })();
+</script>
+</body>
+</html>
